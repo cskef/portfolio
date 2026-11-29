@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#14081a"/><stop offset="1" stop-color="#2a0f2e"/></linearGradient>
+ <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+  <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.05"/></pattern>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<rect width="1280" height="640" fill="url(#dots)"/>
+
+<radialGradient id="field" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fbe9ee"/><stop offset="1" stop-color="#e8c6d3"/></radialGradient>
+<radialGradient id="heat" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff2d2d" stop-opacity="0.75"/><stop offset="0.45" stop-color="#ffb020" stop-opacity="0.5"/><stop offset="0.75" stop-color="#22c55e" stop-opacity="0.25"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<radialGradient id="rbc" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f6a8b8"/><stop offset="0.7" stop-color="#e2788f"/><stop offset="1" stop-color="#c95a74"/></radialGradient>
+<clipPath id="mc"><circle cx="900" cy="300" r="210"/></clipPath>
+<circle cx="900" cy="300" r="224" fill="#0c0510" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2"/>
+<circle cx="900" cy="300" r="210" fill="url(#field)"/>
+<g clip-path="url(#mc)">
+<circle cx="768" cy="305" r="24" fill="url(#rbc)"/><circle cx="768" cy="305" r="11" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1023" cy="130" r="22" fill="url(#rbc)"/><circle cx="1023" cy="130" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="728" cy="430" r="25" fill="url(#rbc)"/><circle cx="728" cy="430" r="11" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="708" cy="503" r="27" fill="url(#rbc)"/><circle cx="708" cy="503" r="12" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="965" cy="349" r="21" fill="url(#rbc)"/><circle cx="965" cy="349" r="9" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="696" cy="312" r="20" fill="url(#rbc)"/><circle cx="696" cy="312" r="9" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="770" cy="192" r="20" fill="url(#rbc)"/><circle cx="770" cy="192" r="9" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="968" cy="282" r="22" fill="url(#rbc)"/><circle cx="968" cy="282" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1109" cy="508" r="26" fill="url(#rbc)"/><circle cx="1109" cy="508" r="12" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="987" cy="222" r="22" fill="url(#rbc)"/><circle cx="987" cy="222" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="811" cy="119" r="25" fill="url(#rbc)"/><circle cx="811" cy="119" r="11" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="858" cy="446" r="23" fill="url(#rbc)"/><circle cx="858" cy="446" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1092" cy="446" r="20" fill="url(#rbc)"/><circle cx="1092" cy="446" r="9" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="778" cy="472" r="23" fill="url(#rbc)"/><circle cx="778" cy="472" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1102" cy="257" r="21" fill="url(#rbc)"/><circle cx="1102" cy="257" r="9" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="727" cy="230" r="27" fill="url(#rbc)"/><circle cx="727" cy="230" r="12" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="732" cy="115" r="26" fill="url(#rbc)"/><circle cx="732" cy="115" r="12" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="770" cy="397" r="21" fill="url(#rbc)"/><circle cx="770" cy="397" r="9" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="960" cy="139" r="23" fill="url(#rbc)"/><circle cx="960" cy="139" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1054" cy="167" r="21" fill="url(#rbc)"/><circle cx="1054" cy="167" r="9" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="941" cy="213" r="21" fill="url(#rbc)"/><circle cx="941" cy="213" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="925" cy="448" r="24" fill="url(#rbc)"/><circle cx="925" cy="448" r="11" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="715" cy="164" r="23" fill="url(#rbc)"/><circle cx="715" cy="164" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="984" cy="494" r="20" fill="url(#rbc)"/><circle cx="984" cy="494" r="9" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="824" cy="510" r="21" fill="url(#rbc)"/><circle cx="824" cy="510" r="9" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="892" cy="187" r="25" fill="url(#rbc)"/><circle cx="892" cy="187" r="11" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="881" cy="100" r="26" fill="url(#rbc)"/><circle cx="881" cy="100" r="12" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="835" cy="383" r="24" fill="url(#rbc)"/><circle cx="835" cy="383" r="11" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1100" cy="316" r="26" fill="url(#rbc)"/><circle cx="1100" cy="316" r="11" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="907" cy="394" r="26" fill="url(#rbc)"/><circle cx="907" cy="394" r="12" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1089" cy="126" r="22" fill="url(#rbc)"/><circle cx="1089" cy="126" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1047" cy="497" r="24" fill="url(#rbc)"/><circle cx="1047" cy="497" r="11" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1026" cy="326" r="23" fill="url(#rbc)"/><circle cx="1026" cy="326" r="11" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1069" cy="223" r="22" fill="url(#rbc)"/><circle cx="1069" cy="223" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1040" cy="267" r="26" fill="url(#rbc)"/><circle cx="1040" cy="267" r="11" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="696" cy="384" r="26" fill="url(#rbc)"/><circle cx="696" cy="384" r="12" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="902" cy="503" r="26" fill="url(#rbc)"/><circle cx="902" cy="503" r="12" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1087" cy="370" r="22" fill="url(#rbc)"/><circle cx="1087" cy="370" r="10" fill="#f9c4cf" fill-opacity="0.7"/>
+<circle cx="1020" cy="405" r="40" fill="#d9c2ea"/><circle cx="1020" cy="405" r="31" fill="#6b3fa0"/>
+<circle cx="870" cy="290" r="64" fill="#c9b3e6"/>
+<path d="M814,290 C814,240 922,230 928,285 C932,338 860,352 830,332 C820,322 814,308 814,290 z" fill="#4c1d95"/>
+<circle cx="858" cy="276" r="9" fill="#7c4dc4"/>
+<circle cx="886" cy="298" r="7" fill="#7c4dc4"/>
+<circle cx="866" cy="312" r="6" fill="#7c4dc4"/>
+<circle cx="870" cy="290" r="120" fill="url(#heat)"/>
+</g>
+<rect x="794" y="214" width="152" height="152" rx="6" fill="none" stroke="#fb7185" stroke-width="3"/>
+<rect x="970" y="355" width="100" height="100" rx="6" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="6 5"/>
+<line x1="794" y1="366" x2="720" y2="455" stroke="#fb7185" stroke-width="2"/>
+<rect x="630" y="455" width="200" height="66" rx="12" fill="#fb7185"/>
+<text x="646" y="483" font-family="Inter" font-weight="700" font-size="17" fill="#14081a">Blaste leucémique</text>
+<text x="646" y="506" font-family="Inter" font-size="14" fill="#14081a" fill-opacity="0.8">Classe 1 · zone Grad-CAM</text>
+<line x1="1070" y1="405" x2="1160" y2="475" stroke="#4ade80" stroke-width="2"/>
+<rect x="1080" y="475" width="150" height="44" rx="12" fill="#4ade80"/>
+<text x="1155" y="503" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#14081a">Cellule saine</text>
+<linearGradient id="cb" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="0.35" stop-color="#22c55e"/><stop offset="0.65" stop-color="#ffb020"/><stop offset="1" stop-color="#ff2d2d"/></linearGradient>
+<rect x="780" y="562" width="240" height="10" rx="5" fill="url(#cb)"/>
+<text x="780" y="594" font-family="Inter" font-size="13" fill="#b9a3c9">faible</text>
+<text x="1020" y="594" text-anchor="end" font-family="Inter" font-size="13" fill="#b9a3c9">forte attention</text>
+<text x="780" y="550" font-family="Inter" font-weight="600" font-size="13" fill="#e9d5f5">Carte Grad-CAM</text>
+<text x="80" y="150" font-family="Inter" font-weight="600" font-size="18" fill="#fb7185" letter-spacing="3">VISION PAR ORDINATEUR · SANTÉ</text>
+<text x="76" y="234" font-family="Inter Display, Inter" font-weight="800" font-size="88" fill="#ffffff">LLA Detector</text>
+<text x="80" y="289" font-family="Inter" font-size="27" fill="#c7cbf0">Détecter la leucémie aiguë</text>
+<text x="80" y="326" font-family="Inter" font-size="27" fill="#c7cbf0">lymphoblastique sur frottis sanguin</text>
+<rect x="80" y="385" width="127" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18"/>
+<text x="144" y="410" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#e4e6fb">DenseNet121</text>
+<rect x="219.4" y="385" width="127" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18"/>
+<text x="283" y="410" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#e4e6fb">MobileNetV2</text>
+<rect x="358.8" y="385" width="99" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18"/>
+<text x="408" y="410" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#e4e6fb">ALL-IDB2</text>
+<rect x="470.0" y="385" width="99" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18"/>
+<text x="520" y="410" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#e4e6fb">Grad-CAM</text>
+<text x="80" y="580" font-family="Inter" font-size="15" fill="#7c84bf">Prototype académique — ENSPY · Flask · transfert d'apprentissage</text>
+</svg>

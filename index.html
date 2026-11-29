@@ -1,496 +1,351 @@
-<!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<!doctype html>
+<html lang="fr" data-theme="light" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="meta.title">Frank KEYANYEM</title>
-<meta name="description" data-i18n-attr="content:meta.description" content="Portfolio de Frank KEYANYEM, élève-ingénieur en double diplôme ENSPY / INP Toulouse N7 — intelligence artificielle, systèmes logiciels, optimisation.">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22%230A0A0C%22/><circle cx=%2250%22 cy=%2250%22 r=%2210%22 fill=%22%2300F5A0%22/></svg>">
-
-<meta name="theme-color" content="#0A0A0C">
+<title data-i18n="meta.title">Frank KEYANYEM — Portfolio</title>
+<meta name="description" data-i18n-attr="content:meta.description" content="Portfolio de Frank KEYANYEM, élève-ingénieur en double diplôme ENSPY / INP Toulouse N7 : des systèmes qui restaurent l'équilibre humain.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://frankey.tech/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://frankey.tech/">
-<meta property="og:title" content="Frank KEYANYEM">
-<meta property="og:description" content="Élève-ingénieur en double diplôme ENSPY / INP Toulouse N7 — intelligence artificielle, systèmes logiciels, optimisation.">
+<meta property="og:title" content="Frank KEYANYEM — Portfolio">
+<meta property="og:description" content="Élève-ingénieur en systèmes logiciels et intelligence artificielle : des systèmes qui restaurent l'équilibre humain.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%231c1c1c%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22%23fff%22/><circle cx=%2250%22 cy=%2250%22 r=%2211%22 fill=%22%23ffc93c%22/></svg>">
 
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500&f[]=switzer@400,500,600&display=swap">
-
-<link rel="stylesheet" href="css/style.css">
-
-<!-- Applique le thème et la langue enregistrés avant le premier rendu, pour éviter tout flash -->
+<!-- Thème et langue appliqués avant le premier rendu, pour éviter tout flash -->
 <script>
-(function(){
-  try{
-    var t = localStorage.getItem('fk-theme');
-    if(!t){ t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
-    document.documentElement.setAttribute('data-theme', t);
-    var l = localStorage.getItem('fk-lang') || 'fr';
-    document.documentElement.setAttribute('lang', l);
-  }catch(e){}
+(function () {
+  var d = document.documentElement;
+  d.classList.remove("no-js");
+  try {
+    var t = localStorage.getItem("fk-theme");
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", t);
+    d.setAttribute("lang", localStorage.getItem("fk-lang") || "fr");
+  } catch (e) {}
 })();
 </script>
+<script type="module" src="/src/main.ts"></script>
 </head>
 <body>
 
-<!-- Curseur : cercle par défaut, se transforme selon la zone survolée (data-cursor-shape) -->
-<div class="cursor" id="cursor" aria-hidden="true">
-  <span class="cursor-label"></span>
-  <div class="cursor-shapes">
+<a href="#parcours" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-sun focus:px-4 focus:py-2 focus:text-on-sun" data-i18n="nav.skip">Aller au contenu</a>
 
-    <!-- Solar System AR : planète + anneau orbital -->
-    <svg class="shape shape-planet" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-      <circle cx="50" cy="50" r="14"/>
-      <g class="planet-ring"><ellipse class="c-accent" cx="50" cy="50" rx="34" ry="12" transform="rotate(-22 50 50)"/><circle cx="80" cy="37" r="3.5" class="c-accent" fill="currentColor"/></g>
-    </svg>
+<!-- ============ NAVIGATION ============ -->
+<header class="pointer-events-none fixed inset-x-0 top-5 z-50 flex justify-center px-5 lg:top-6 lg:short:top-3">
+  <div class="pointer-events-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 rounded-[1.75rem] border border-rim bg-page/80 px-5 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.35)] backdrop-blur-md lg:h-[4.5rem] lg:px-10 lg:short:h-14">
+    <a href="#top" class="font-display text-2xl tracking-tight lg:text-[1.75rem]">frankey</a>
 
-    <!-- CountAI : personnes + cadre de détection -->
-    <svg class="shape shape-crowd" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="38" cy="42" r="7"/><path d="M26 68c0-14 8-18 12-18s12 4 12 18"/>
-      <circle cx="64" cy="46" r="7"/><path d="M52 72c0-14 8-18 12-18s12 4 12 18"/>
-      <path class="c-accent" d="M18 30V18h12M70 18h12v12M82 78v12H70M30 90H18V78"/>
-    </svg>
+    <nav class="hidden items-center gap-8 text-muted md:flex" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
+      <a class="nav-link" href="#parcours" data-spy data-i18n="nav.path">Parcours</a>
+      <a class="nav-link" href="#projets" data-spy data-i18n="nav.projects">Projets</a>
+      <a class="nav-link" href="#competences" data-spy data-i18n="nav.skills">Compétences</a>
+      <a class="nav-link" href="#contact" data-spy data-i18n="nav.contact">Contact</a>
+    </nav>
 
-    <!-- M2 : recherche multimodale (loupe) -->
-    <svg class="shape shape-search" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-      <circle cx="44" cy="44" r="21"/>
-      <path d="M34 40h20M34 50h12" stroke-opacity=".6"/>
-      <path class="c-accent" d="M60 60l20 20" stroke-width="5"/>
-    </svg>
-
-    <!-- IHM : interface mobile -->
-    <svg class="shape shape-ui" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-      <rect x="31" y="12" width="38" height="76" rx="9"/>
-      <path d="M44 20h12" stroke-opacity=".6"/>
-      <circle cx="50" cy="46" r="10"/>
-      <circle class="c-accent" cx="50" cy="70" r="5" fill="currentColor"/>
-    </svg>
-
-    <!-- Parcours : logos officiels (assets/logos/) -->
-    <img class="shape shape-logo shape-enspy" src="assets/logos/enspy.jpg" alt="" width="192" height="192" loading="lazy" decoding="async">
-    <img class="shape shape-logo shape-inp" src="assets/logos/inp-toulouse.png" alt="" width="377" height="225" loading="lazy" decoding="async">
+    <div class="flex items-center gap-2">
+      <button id="lang-toggle" type="button" class="flex rounded-full border border-ink/15 p-[3px] text-xs font-medium" aria-label="Changer de langue" data-i18n-attr="aria-label:nav.lang">
+        <span class="rounded-full px-2.5 py-1 transition-colors" data-lang-option="fr">FR</span>
+        <span class="rounded-full px-2.5 py-1 transition-colors" data-lang-option="en">EN</span>
+      </button>
+      <button id="theme-toggle" type="button" class="grid size-9 place-items-center rounded-full border border-ink/15 transition-colors hover:bg-sun hover:text-on-sun" aria-label="Changer de thème" data-i18n-attr="aria-label:nav.theme">
+        <svg class="size-4 dark:hidden" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 1 0 11.2 11.2Z"/></svg>
+        <svg class="hidden size-4 dark:block" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.5v2.7M12 19.8v2.7M1.5 12h2.7M19.8 12h2.7M4.4 4.4l1.9 1.9M17.7 17.7l1.9 1.9M4.4 19.6l1.9-1.9M17.7 6.3l1.9-1.9"/></g></svg>
+      </button>
+      <a href="/assets/CV_fr_Frank_KEYANYEM.pdf" download class="hidden rounded-full bg-ink px-4 py-2 text-sm font-medium text-page transition-colors hover:bg-sun hover:text-on-sun sm:inline-block" data-i18n="nav.cv">CV</a>
+    </div>
   </div>
-</div>
-
-<!-- Champ de profondeur : réseau de points traversé au scroll (js/field.js) -->
-<canvas class="field" id="field" aria-hidden="true"></canvas>
-
-<div class="grain" aria-hidden="true"></div>
-
-<a class="skip-link" href="#projets" data-i18n="nav.skip">Aller au contenu</a>
-
-<header class="nav">
-  <a href="#top" class="nav-mark" data-magnetic>Frankey</a>
-
-  <nav class="nav-links">
-    <a href="#projets" data-magnetic data-i18n="nav.projects">Projets</a>
-    <a href="#parcours" data-magnetic data-i18n="nav.path">Parcours</a>
-    <a href="#competences" data-magnetic data-i18n="nav.skills">Compétences</a>
-    <a href="#contact" data-magnetic data-i18n="nav.contact">Contact</a>
-  </nav>
-
-  <div class="nav-controls">
-    <button class="switch lang-switch" id="lang-toggle" data-magnetic type="button" aria-label="Changer de langue">
-      <span class="switch-option" data-lang-option="fr">FR</span>
-      <span class="switch-option" data-lang-option="en">EN</span>
-    </button>
-    <button class="theme-toggle" id="theme-toggle" data-magnetic type="button" aria-label="Changer de thème">
-      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4.2"/><line x1="12" y1="19.8" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4.2" y2="12"/><line x1="19.8" y1="12" x2="22.5" y2="12"/><line x1="4.4" y1="4.4" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.6" y2="19.6"/><line x1="4.4" y1="19.6" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.6" y2="4.4"/></g></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 1 0 11.2 11.2Z"/></svg>
-    </button>
-    <a class="nav-cv" href="assets/CV_Frank_Kenne_Keyanyem.pdf" download data-magnetic data-cursor="PDF" data-i18n="nav.cv">CV</a>
-  </div>
-  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
+
+<!-- Navigation mobile : pastille flottante en bas d'écran -->
+<nav class="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 md:hidden" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
+  <div class="flex gap-5 rounded-full border border-rim bg-page/90 px-5 py-3 text-muted shadow-lg backdrop-blur-md">
+    <a class="nav-link text-[13px]" href="#parcours" data-spy data-i18n="nav.path">Parcours</a>
+    <a class="nav-link text-[13px]" href="#projets" data-spy data-i18n="nav.projects">Projets</a>
+    <a class="nav-link text-[13px]" href="#competences" data-spy data-i18n="nav.skills">Compétences</a>
+    <a class="nav-link text-[13px]" href="#contact" data-spy data-i18n="nav.contact">Contact</a>
+  </div>
+</nav>
 
 <main id="top">
 
   <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="hero-status">
-      <span class="dot"></span>
-      <span data-i18n="hero.status">À la recherche d'un stage</span>
+  <section class="flex min-h-svh flex-col">
+    <div class="shell grid flex-1 items-center gap-10 lg:items-start pb-16 pt-28 sm:pt-32 lg:gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20 lg:pb-20">
+      <div>
+        <p class="reveal inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-sm text-muted">
+          <span class="size-2 rounded-full bg-sun shadow-[0_0_0_4px_var(--sun-soft)]"></span>
+          <span data-i18n="hero.status">À la recherche d'un stage</span>
+        </p>
+
+        <h1 class="reveal mt-8 font-display text-[clamp(2.6rem,4.8vw,4.6rem)] leading-[1.02] tracking-[-0.01em]" data-i18n-html="hero.title">
+          Je conçois des systèmes qui restaurent <em class="hl">l'équilibre humain.</em>
+        </h1>
+
+        <p class="reveal mt-8 font-display text-3xl lg:text-[2.1rem]">Frank KEYANYEM</p>
+
+        <p class="reveal mt-4 max-w-[54ch] text-[17px] leading-relaxed text-muted" data-i18n="hero.sub">
+          Élève-ingénieur en systèmes logiciels et intelligence artificielle, je m'intéresse à la compréhension
+          de l'humain et à son équilibre psychologique. Je suis convaincu que la technologie peut, au-delà de l'usage,
+          rendre l'humain plus heureux.
+        </p>
+
+        <div class="reveal mt-10 flex flex-wrap items-center gap-6">
+          <a href="#projets" class="rounded-full bg-ink px-7 py-4 text-[15px] font-medium text-page transition-colors hover:bg-sun hover:text-on-sun" data-i18n="hero.explore">Explorer les projets</a>
+          <a href="https://github.com/cskef" target="_blank" rel="noopener noreferrer" class="link-arrow text-[15px]">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <dl class="reveal mt-12 grid max-w-xl grid-cols-1 gap-5 border-t border-rim pt-6 text-sm xs:grid-cols-3">
+          <div><dt class="text-muted" data-i18n="hero.f1k">Formation</dt><dd class="mt-1 font-medium" data-i18n="hero.f1v">Double diplôme ENSPY × N7</dd></div>
+          <div><dt class="text-muted" data-i18n="hero.f2k">Domaines</dt><dd class="mt-1 font-medium" data-i18n="hero.f2v">IA &amp; systèmes logiciels</dd></div>
+          <div><dt class="text-muted" data-i18n="hero.f3k">Basé à</dt><dd class="mt-1 font-medium">Toulouse, France</dd></div>
+        </dl>
+      </div>
+
+      <!-- Portrait -->
+      <figure class="reveal order-first mx-auto w-full lg:mr-0 max-w-[220px] sm:max-w-[320px] lg:order-none lg:max-w-[400px] lg:short:max-w-[330px]">
+        <div class="frame aspect-[4/5] overflow-hidden rounded-[2rem]">
+          <img src="/media/frank-800.webp" srcset="/media/frank-480.webp 480w, /media/frank-800.webp 800w, /media/frank-1100.webp 1100w" sizes="(min-width: 1024px) 430px, 90vw" width="800" height="1000" alt="Portrait de Frank KEYANYEM" class="size-full object-cover" fetchpriority="high" decoding="async" data-i18n-attr="alt:hero.photoAlt">
+        </div>
+      </figure>
     </div>
 
-    <h1 class="hero-title" data-i18n-html="hero.title" aria-label="Je conçois des systèmes qui restaurent l'équilibre humain.">
-      <span class="line">Je conçois des <em>systèmes</em></span>
-      <span class="line">qui restaurent l'<em>équilibre humain.</em></span>
-    </h1>
+  </section>
 
-    <p class="hero-sub" data-i18n="hero.sub">
-      Élève-ingénieur en systèmes logiciels et intelligence artificielle, je m'intéresse à la
-      compréhension de l'humain et à son équilibre psychologique. Convaincu que la technologie peut,
-      au-delà de l'usage, rendre l'humain plus heureux, je souhaite en apprendre davantage sur la
-      santé mentale.
-    </p>
+  <!-- ============ PARCOURS ============ -->
+  <section id="parcours" class="showcase shell relative" style="--n:2" data-showcase>
+    <div class="panel overflow-hidden px-5 pb-10 pt-12 sm:px-8 pin:sticky pin:top-3 pin:h-[calc(100svh-1.5rem)] lg:px-14 lg:pb-10 lg:pt-28 lg:short:pb-6 lg:short:pt-[5.5rem]">
+      <div class="grid h-full items-center gap-10 lg:grid-cols-2 pin:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.1fr)] lg:gap-14">
+        <div class="flex h-full flex-col">
+          <div><p class="eyebrow"><span data-i18n="nav.path">Parcours</span></p><h2 class="mt-3 font-display text-4xl lg:text-[clamp(2.1rem,5vh,3rem)]" data-i18n="path.heading">Deux écoles, un même cap</h2></div>
 
-    <div class="hero-actions">
-      <button class="btn-primary" id="explore-btn" data-magnetic data-i18n="hero.explore">Explorer les projets</button>
-      <a class="btn-ghost" href="https://github.com/cskef" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Ouvrir" data-i18n="hero.github">GitHub ↗</a>
+          <div class="pin:my-auto">
+          <ol class="mt-8 space-y-3 pin:mt-0">
+            <li><button type="button" class="showcase-item text-[1.6rem] lg:text-[2.1rem]" data-item>01. INP Toulouse ENSEEIHT</button></li>
+            <li><button type="button" class="showcase-item text-[1.6rem] lg:text-[2.1rem]" data-item>02. ENSPY, <span data-i18n="path2.country">Cameroun</span></button></li>
+          </ol>
+
+          <div class="detail-stack mt-8 lg:mt-[3vh]">
+            <div data-detail>
+              <p class="text-sm font-medium uppercase tracking-wider text-muted" data-i18n="path1.date">Sept 2026 – en cours</p>
+              <p class="mt-2 text-lg font-medium" data-i18n="path1.title">Ingénieur en Systèmes Logiciels</p>
+              <p class="mt-1 max-w-[46ch] text-muted" data-i18n="path1.desc">Double diplôme, spécialisation systèmes logiciels.</p>
+              <a class="link-arrow mt-5 font-display text-xl lg:short:mt-3 lg:short:text-lg" href="https://www.enseeiht.fr" target="_blank" rel="noopener noreferrer"><span data-i18n="path1.link">Site web de l'N7</span> <span aria-hidden="true">↗</span></a>
+            </div>
+            <div data-detail>
+              <p class="text-sm font-medium uppercase tracking-wider text-muted" data-i18n="path2.date">Sept 2022 – en cours</p>
+              <p class="mt-2 text-lg font-medium" data-i18n="path2.title">Ingénieur en Art &amp; Intelligence Artificielle</p>
+              <p class="mt-1 max-w-[46ch] text-muted" data-i18n="path2.desc">4ᵉ au concours national d'entrée (plus de 1 500 candidats).</p>
+              <a class="link-arrow mt-5 font-display text-xl lg:short:mt-3 lg:short:text-lg" href="https://polytechnique.cm" target="_blank" rel="noopener noreferrer"><span data-i18n="path2.link">Site web de l'ENSPY</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="relative hidden h-[78%] w-[3px] rounded-full bg-rim pin:block" aria-hidden="true">
+          <span class="rail-thumb absolute left-1/2 top-0 w-[7px] -translate-x-1/2 rounded-full bg-sun" data-thumb></span>
+        </div>
+
+        <div class="frame relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-[2rem] lg:max-w-none">
+          <div class="showcase-media is-active" data-media>
+            <img src="/media/n7-campus.webp" alt="Frank KEYANYEM devant l'entrée de l'ENSEEIHT, à Toulouse" width="1100" height="825" class="size-full object-cover" loading="lazy" decoding="async" data-i18n-attr="alt:path1.alt">
+            <img src="/media/inp-logo.webp" alt="" width="377" height="225" class="absolute bottom-4 left-4 h-16 w-auto rounded-2xl bg-white object-contain p-2 shadow-lg lg:h-20" loading="lazy" decoding="async">
+          </div>
+          <div class="showcase-media" data-media>
+            <img data-src="/media/enspy-campus-2.webp" alt="Bâtiment de l'École Nationale Supérieure Polytechnique de Yaoundé" width="1100" height="734" class="size-full object-cover" decoding="async" data-i18n-attr="alt:path2.alt">
+            <img data-src="/media/enspy-logo.webp" alt="" width="480" height="480" class="absolute bottom-4 left-4 size-16 rounded-2xl bg-white object-contain p-1 shadow-lg lg:size-20" decoding="async">
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="hero-figure" aria-hidden="true">
-      <svg viewBox="0 0 600 600" class="graph-svg">
-        <g class="graph-edges" stroke="currentColor" stroke-width="1" fill="none" opacity="0.35">
-          <line x1="120" y1="150" x2="300" y2="90"></line>
-          <line x1="120" y1="150" x2="90" y2="330"></line>
-          <line x1="300" y1="90" x2="470" y2="170"></line>
-          <line x1="300" y1="90" x2="300" y2="300"></line>
-          <line x1="470" y1="170" x2="510" y2="360"></line>
-          <line x1="90" y1="330" x2="300" y2="300"></line>
-          <line x1="90" y1="330" x2="200" y2="480"></line>
-          <line x1="300" y1="300" x2="510" y2="360"></line>
-          <line x1="300" y1="300" x2="200" y2="480"></line>
-          <line x1="510" y1="360" x2="420" y2="500"></line>
-          <line x1="200" y1="480" x2="420" y2="500"></line>
-        </g>
-        <!-- signaux qui parcourent le graphe -->
-        <g class="graph-signal" fill="none" stroke-width="2" stroke-linecap="round">
-          <line x1="120" y1="150" x2="300" y2="90"></line>
-          <line x1="300" y1="90" x2="300" y2="300"></line>
-          <line x1="300" y1="300" x2="510" y2="360"></line>
-          <line x1="90" y1="330" x2="300" y2="300"></line>
-          <line x1="300" y1="300" x2="200" y2="480"></line>
-          <line x1="510" y1="360" x2="420" y2="500"></line>
-        </g>
-        <g class="graph-nodes" fill="currentColor">
-          <circle cx="120" cy="150" r="5"></circle>
-          <circle cx="300" cy="90" r="4"></circle>
-          <circle cx="470" cy="170" r="6"></circle>
-          <circle cx="90" cy="330" r="4"></circle>
-          <circle cx="300" cy="300" r="7" class="accent-node"></circle>
-          <circle cx="510" cy="360" r="4"></circle>
-          <circle cx="200" cy="480" r="5"></circle>
-          <circle cx="420" cy="500" r="4"></circle>
-        </g>
-      </svg>
+  <!-- ============ L'HUMAIN, MA PASSION ============ -->
+  <!-- Bandeau compact : Frankeye y suit le curseur sans jamais sortir du rectangle -->
+  <section class="shell my-16 lg:my-24" aria-labelledby="passion-title">
+    <div class="relative h-56 overflow-hidden rounded-[2rem] bg-sun text-on-sun lg:h-60" data-roam>
+    <div class="pointer-events-none relative z-0 flex h-full flex-col items-center justify-center px-6 text-center">
+      <h2 id="passion-title" class="font-display text-3xl lg:text-4xl" data-i18n="passion.title">L'humain, ma passion</h2>
+      <p class="mt-3 max-w-2xl font-display text-lg leading-snug text-on-sun/70 lg:text-xl" data-i18n="passion.quote">
+        Un système accompli est un système utile à son utilisateur final, et qui simplifie l'ensemble de ses tâches.
+      </p>
+    </div>
+    <div class="absolute left-0 top-0 z-10 will-change-transform [&_.mascot]:[--mascot-size:64px]" data-mascot="passion" data-roamer></div>
     </div>
   </section>
 
   <!-- ============ PROJETS ============ -->
-  <section class="projects" id="projets">
-    <div class="section-head">
-      <h2 data-i18n="projects.title">Quelques projets développés</h2>
-      <p data-i18n="projects.subtitle">La démarche compte plus que le nombre.</p>
-    </div>
+  <section id="projets" class="showcase shell relative" style="--n:5" data-showcase>
+    <div class="panel overflow-hidden px-5 pb-10 pt-12 sm:px-8 pin:sticky pin:top-3 pin:h-[calc(100svh-1.5rem)] lg:px-14 lg:pb-10 lg:pt-28 lg:short:pb-6 lg:short:pt-[5.5rem]">
+      <div class="grid h-full items-center gap-10 lg:grid-cols-2 pin:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.1fr)] lg:gap-14">
+        <div class="flex h-full flex-col">
+          <div><p class="eyebrow"><span data-i18n="nav.projects">Projets</span></p><h2 class="mt-3 font-display text-4xl lg:text-[clamp(2.1rem,5vh,3rem)]" data-i18n="projects.heading">Ce que j'ai construit</h2></div>
 
-    <div class="project-list">
+          <div class="pin:my-auto">
+          <ol class="mt-8 space-y-1 lg:space-y-[0.6vh] pin:mt-0">
+            <li><button type="button" class="showcase-item text-[1.35rem] lg:text-[clamp(1.25rem,3.1vh,1.7rem)]" data-item>01. <span data-i18n="p1.name">Système de recommandation</span></button></li>
+            <li><button type="button" class="showcase-item text-[1.35rem] lg:text-[clamp(1.25rem,3.1vh,1.7rem)]" data-item>02. CountAI</button></li>
+            <li><button type="button" class="showcase-item text-[1.35rem] lg:text-[clamp(1.25rem,3.1vh,1.7rem)]" data-item>03. LLA Detector</button></li>
+            <li><button type="button" class="showcase-item text-[1.35rem] lg:text-[clamp(1.25rem,3.1vh,1.7rem)]" data-item>04. <span data-i18n="p4.name">Moteur de recherche visuelle</span></button></li>
+            <li><button type="button" class="showcase-item text-[1.35rem] lg:text-[clamp(1.25rem,3.1vh,1.7rem)]" data-item>05. Solar System</button></li>
+          </ol>
 
-      <!-- Projet 1 -->
-      <article class="project-card" data-tilt data-cursor-shape="planet">
-        <div class="project-index" data-i18n="project1.index">Réalité augmentée · équipe de 3</div>
-        <div class="project-body">
-          <h3 data-i18n="project1.title">Solar System AR : explorer le système solaire en réalité augmentée</h3>
-          <p class="project-problem" data-i18n="project1.problem">Application mobile pédagogique : un marqueur (une carte du système solaire) fait apparaître les planètes en orbite. Toucher une planète affiche ses données et lance un audio explicatif, et un quiz teste les connaissances.</p>
-          <div class="project-meta">
-            <div>
-              <span class="meta-label" data-i18n="meta.architecture">Architecture</span>
-              <span data-i18n="project1.architecture">Unity + Vuforia pour l'AR, scripts C# modulaires : orbites, placement par tap, détection des touches, gestion du quiz et de l'audio</span>
+          <div class="detail-stack mt-8 lg:mt-[3vh]">
+            <div data-detail>
+              <p class="max-w-[52ch] text-muted lg:short:text-sm" data-i18n="p1.desc">Recommander des films avec un réseau de neurones sur graphe (LightGCN) : graphe biparti utilisateurs–films issu de MovieLens, perte BPR, évaluation Recall@K et NDCG@K.</p>
+              <p class="mt-3 text-sm font-medium lg:short:mt-2">Python · PyTorch · LightGCN</p>
+              <a class="link-arrow mt-5 font-display text-xl lg:short:mt-3 lg:short:text-lg" href="https://github.com/cskef/Systeme-De-Recommandation" target="_blank" rel="noopener noreferrer"><span data-i18n="project.see">Voir le projet</span> <span aria-hidden="true">↗</span></a>
             </div>
-            <div>
-              <span class="meta-label" data-i18n="meta.stack">Stack</span>
-              <span>Unity · C# · Vuforia</span>
+            <div data-detail>
+              <p class="max-w-[52ch] text-muted lg:short:text-sm" data-i18n="p2.desc">Compter les personnes sur une photo, en un clic et sans cloud : YOLOv8 Nano exécuté en local derrière une API Flask, avec import d'image ou capture caméra.</p>
+              <p class="mt-3 text-sm font-medium lg:short:mt-2">Python · Flask · YOLOv8</p>
+              <a class="link-arrow mt-5 font-display text-xl lg:short:mt-3 lg:short:text-lg" href="https://github.com/cskef/CountAI" target="_blank" rel="noopener noreferrer"><span data-i18n="project.see">Voir le projet</span> <span aria-hidden="true">↗</span></a>
             </div>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/cskef/solar_system" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Voir" data-i18n="project.repo">Dépôt GitHub ↗</a>
-          </div>
-        </div>
-        <div class="project-figure" aria-hidden="true">
-          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
-            <circle cx="100" cy="100" r="28"/><circle cx="100" cy="100" r="46"/>
-            <circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="84"/>
-            <circle class="fig-accent" cx="100" cy="100" r="9" fill="currentColor" stroke="none"/>
-            <g class="spin s1"><circle cx="100" cy="128" r="3" fill="currentColor" stroke="none"/></g>
-            <g class="spin s2"><circle cx="60" cy="77" r="4.5" fill="currentColor" stroke="none"/></g>
-            <g class="spin s3"><circle class="fig-accent" cx="132" cy="155" r="5" fill="currentColor" stroke="none"/><circle class="fig-accent" cx="132" cy="155" r="10"/></g>
-            <g class="spin s4"><circle cx="164" cy="46" r="3.5" fill="currentColor" stroke="none"/></g>
-          </svg>
-        </div>
-      </article>
-      <!-- Projet 2 -->
-      <article class="project-card" data-tilt data-cursor-shape="crowd">
-        <div class="project-index" data-i18n="project2.index">Vision par ordinateur</div>
-        <div class="project-body">
-          <h3 data-i18n="project2.title">CountAI : comptage de personnes sur photo par IA locale</h3>
-          <p class="project-problem" data-i18n="project2.problem">Compter des personnes sur une image à la main est lent et sujet à erreur. L'application détecte et compte automatiquement, sans envoyer aucune image sur le cloud.</p>
-          <div class="project-meta">
-            <div>
-              <span class="meta-label" data-i18n="meta.architecture">Architecture</span>
-              <span data-i18n="project2.architecture">YOLOv8 Nano (Ultralytics) exécuté en local derrière une API Flask ; import d'image ou capture webcam, résultat avec niveau de confiance</span>
+            <div data-detail>
+              <p class="max-w-[52ch] text-muted lg:short:text-sm" data-i18n="p3.desc">Détecter la leucémie aiguë lymphoblastique sur frottis sanguin par transfert d'apprentissage (DenseNet121, MobileNetV2) sur ALL-IDB2, avec des cartes Grad-CAM qui montrent où le modèle regarde. Prototype académique.</p>
+              <p class="mt-3 text-sm font-medium lg:short:mt-2">Python · Flask · DenseNet121 · Grad-CAM</p>
+              <a class="link-arrow mt-5 font-display text-xl lg:short:mt-3 lg:short:text-lg" href="https://github.com/cskef/lla_detector" target="_blank" rel="noopener noreferrer"><span data-i18n="project.see">Voir le projet</span> <span aria-hidden="true">↗</span></a>
             </div>
-            <div>
-              <span class="meta-label" data-i18n="meta.stack">Stack</span>
-              <span>Python · Flask · YOLOv8 · JavaScript</span>
+            <div data-detail>
+              <p class="max-w-[52ch] text-muted lg:short:text-sm" data-i18n="p4.desc">Une photo de vêtement en entrée, les pièces les plus proches en sortie : embeddings ResNet-18 et MobileNetV2, recherche k-NN par similarité cosinus sur environ 5 000 images.</p>
+              <p class="mt-3 text-sm font-medium lg:short:mt-2">Python · PyTorch · scikit-learn</p>
+              <a class="link-arrow mt-5 font-display text-xl lg:short:mt-3 lg:short:text-lg" href="https://github.com/cskef/Moteur-recherche-visuelle" target="_blank" rel="noopener noreferrer"><span data-i18n="project.see">Voir le projet</span> <span aria-hidden="true">↗</span></a>
+            </div>
+            <div data-detail>
+              <p class="max-w-[52ch] text-muted lg:short:text-sm" data-i18n="p5.desc">Application mobile pédagogique en réalité augmentée : une carte du système solaire fait apparaître les planètes en orbite ; toucher une planète affiche ses données et lance un audio explicatif, puis un quiz teste les connaissances.</p>
+              <p class="mt-3 text-sm font-medium lg:short:mt-2">Unity · C# · Vuforia</p>
+              <a class="link-arrow mt-5 font-display text-xl lg:short:mt-3 lg:short:text-lg" href="https://github.com/cskef/solar_system" target="_blank" rel="noopener noreferrer"><span data-i18n="project.see">Voir le projet</span> <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/cskef/CountAI" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Voir" data-i18n="project.repo">Dépôt GitHub ↗</a>
           </div>
         </div>
-        <div class="project-figure" aria-hidden="true">
-          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-            <rect x="24" y="36" width="152" height="112" rx="8"/>
-            <g>
-              <circle cx="56" cy="88" r="7"/><path d="M46 116c0-11 5-15 10-15s10 4 10 15"/>
-              <circle cx="92" cy="98" r="7"/><path d="M82 126c0-11 5-15 10-15s10 4 10 15"/>
-              <circle cx="128" cy="90" r="7"/><path d="M118 118c0-11 5-15 10-15s10 4 10 15"/>
-              <circle cx="156" cy="102" r="7"/><path d="M146 130c0-11 5-15 10-15s10 4 10 15"/>
-            </g>
-            <g class="fig-accent" stroke-dasharray="3 3">
-              <rect x="42" y="74" width="28" height="52" rx="3"/>
-              <rect x="78" y="84" width="28" height="52" rx="3"/>
-              <rect x="114" y="76" width="28" height="52" rx="3"/>
-              <rect x="142" y="88" width="28" height="52" rx="3"/>
-            </g>
-            <g class="fig-accent"><rect x="24" y="162" width="64" height="20" rx="10"/></g>
-            <text x="56" y="176" text-anchor="middle" class="fig-label">n = 4</text>
-          </svg>
-        </div>
-      </article>
-      <!-- Projet 3 -->
-      <article class="project-card" data-tilt data-cursor-shape="search">
-        <div class="project-index" data-i18n="project3.index">Recherche multimodale</div>
-        <div class="project-body">
-          <h3 data-i18n="project3.title">M2 : moteur de scoring multimodal texte + image</h3>
-          <p class="project-problem" data-i18n="project3.problem">Le moteur compare une requête (texte et/ou image) à l'ensemble du catalogue produits et les classe par pertinence, en fusionnant similarité textuelle et similarité visuelle.</p>
-          <div class="project-meta">
-            <div>
-              <span class="meta-label" data-i18n="meta.architecture">Architecture</span>
-              <span data-i18n="project3.architecture">Embeddings texte (USE) et image (Xception), similarité cosinus, fusion pondérée α/β, API REST FastAPI et MongoDB (Beanie)</span>
-            </div>
-            <div>
-              <span class="meta-label" data-i18n="meta.stack">Stack</span>
-              <span>Python · FastAPI · MongoDB · Beanie</span>
-            </div>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/cskef/m2-backend" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Voir" data-i18n="project.repo">Dépôt GitHub ↗</a>
-          </div>
-        </div>
-        <div class="project-figure" aria-hidden="true">
-          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-            <!-- entrées : texte + image -->
-            <rect x="16" y="58" width="48" height="24" rx="4"/>
-            <path d="M24 66h32M24 74h20" stroke-opacity=".6"/>
-            <rect x="16" y="108" width="48" height="36" rx="4"/>
-            <path d="M22 138l12-14 9 9 6-6 9 11" stroke-opacity=".6"/><circle cx="52" cy="118" r="3"/>
-            <!-- fusion -->
-            <path class="fig-accent" d="M64 70C86 70 88 94 94 96M64 126C86 126 88 102 94 100" stroke-dasharray="3 3"/>
-            <g class="fig-accent"><circle cx="110" cy="98" r="17"/></g>
-            <text x="110" y="102" text-anchor="middle" class="fig-label">α + β</text>
-            <!-- résultats classés -->
-            <path d="M127 98H142" class="fig-accent"/>
-            <g>
-              <rect x="146" y="66" width="40" height="10" rx="5" class="fig-accent"/>
-              <rect x="146" y="93" width="30" height="10" rx="5"/>
-              <rect x="146" y="120" width="20" height="10" rx="5" stroke-opacity=".6"/>
-            </g>
-          </svg>
-        </div>
-      </article>
-      <!-- Projet 4 -->
-      <article class="project-card" data-tilt data-cursor-shape="ui">
-        <div class="project-index" data-i18n="project4.index">IHM &amp; UX</div>
-        <div class="project-body">
-          <h3 data-i18n="project4.title">Compteur de personnes IA : application web mobile-first</h3>
-          <p class="project-problem" data-i18n="project4.problem">Application « Mobile First » qui compte les personnes sur une photo prise à la caméra ou importée depuis la galerie, et renvoie une brève description de la scène. Le dépôt inclut un rapport de conception (personas, HTA, critères de Bastien et Scapin).</p>
-          <div class="project-meta">
-            <div>
-              <span class="meta-label" data-i18n="meta.architecture">Architecture</span>
-              <span data-i18n="project4.architecture">React 19 et Tailwind CSS ; analyse d'image déléguée au modèle Gemini via le SDK @google/genai</span>
-            </div>
-            <div>
-              <span class="meta-label" data-i18n="meta.stack">Stack</span>
-              <span>React · TypeScript · Tailwind CSS · Gemini</span>
-            </div>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/cskef/IHM" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Voir" data-i18n="project.repo">Dépôt GitHub ↗</a>
-            <a href="https://github.com/cskef/IHM/blob/main/rapport.md" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Lire" data-i18n="project.report">Rapport de conception ↗</a>
-          </div>
-        </div>
-        <div class="project-figure" aria-hidden="true">
-          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-            <rect x="62" y="16" width="76" height="168" rx="14"/>
-            <path d="M88 26h24" stroke-opacity=".6"/>
-            <rect x="72" y="40" width="56" height="104" rx="5" stroke-opacity=".5"/>
-            <circle cx="100" cy="80" r="16"/><circle cx="100" cy="80" r="7" stroke-opacity=".6"/>
-            <g class="fig-accent"><rect x="78" y="108" width="44" height="16" rx="8"/><path d="M86 116h18"/></g>
-            <circle class="fig-accent" cx="100" cy="162" r="7"/>
-          </svg>
-        </div>
-      </article>
 
-    </div>
+        <div class="relative hidden h-[78%] w-[3px] rounded-full bg-rim pin:block" aria-hidden="true">
+          <span class="rail-thumb absolute left-1/2 top-0 w-[7px] -translate-x-1/2 rounded-full bg-sun" data-thumb></span>
+        </div>
 
-    <div class="more-work">
-      <div>
-        <h3 data-i18n="more.title">Autres travaux</h3>
-        <p><a href="https://github.com/cskef/TP1_DL" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Voir">TP1_DL ↗</a>
-          <span data-i18n="more.tp1">Entraînement d'un modèle MNIST exposé via une API Flask (/predict), avec Dockerfile et suivi MLflow.</span></p>
-      </div>
-      <a class="more-all" href="https://github.com/cskef?tab=repositories" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Ouvrir" data-i18n="more.all">Tous les dépôts ↗</a>
-    </div>
-  </section>
-
-  <!-- ============ PARCOURS ============ -->
-  <section class="timeline" id="parcours">
-    <div class="section-head">
-      <h2 data-i18n="path.title">Parcours</h2>
-      <p data-i18n="path.subtitle">Mobilité encadrée.</p>
-    </div>
-
-    <div class="timeline-layout">
-      <ol class="timeline-list">
-        <li class="timeline-item" data-cursor-shape="inp">
-          <div class="timeline-date" data-i18n="path1.date">Sept 2026 - en cours</div>
-          <div class="timeline-body">
-            <h3 data-i18n="path1.title">Ingénieur en Systèmes Logiciels</h3>
-            <p class="timeline-org">INP Toulouse - ENSEEIHT</p>
-            <p data-i18n="path1.desc">Double diplôme, spécialisation systèmes logiciels.</p>
+        <!-- Bannière immédiate, démo animée chargée quand le projet devient actif -->
+        <div class="frame relative mx-auto aspect-[16/10] w-full max-w-xl overflow-hidden rounded-[2rem] lg:max-w-none bg-[#0d0b1f]">
+          <div class="showcase-media is-active" data-media>
+            <img src="/media/banniere_lightgcn.svg" alt="" class="size-full object-contain" decoding="async">
+            <img data-src="/media/demo_lightgcn.webp" alt="Démonstration du système de recommandation LightGCN" width="600" height="393" class="absolute inset-0 size-full object-cover" decoding="async" data-i18n-attr="alt:p1.alt">
           </div>
-        </li>
-        <li class="timeline-item" data-cursor-shape="enspy">
-          <div class="timeline-date" data-i18n="path2.date">Sept 2022 - en cours</div>
-          <div class="timeline-body">
-            <h3 data-i18n="path2.title">Ingénieur en Art &amp; Intelligence Artificielle</h3>
-            <p class="timeline-org">École Nationale Supérieure Polytechnique de Yaoundé</p>
-            <p data-i18n="path2.desc">4ème au concours national d'entrée (+1500 candidats). Prime d'excellence
-            académique du Président de la République, 2025.</p>
+          <div class="showcase-media" data-media>
+            <img data-src="/media/banniere_countai.svg" alt="" class="size-full object-contain" decoding="async">
+            <img data-src="/media/demo_countai.webp" alt="Démonstration de CountAI comptant les personnes sur une photo" width="720" height="450" class="absolute inset-0 size-full object-cover" decoding="async" data-i18n-attr="alt:p2.alt">
           </div>
-        </li>
-      </ol>
-
-      <!-- Globe filaire : Yaoundé → Toulouse -->
-      <div class="timeline-figure" aria-hidden="true">
-        <svg viewBox="0 0 360 360" fill="none" stroke="currentColor" stroke-width="1">
-          <g stroke-opacity=".55">
-            <circle cx="180" cy="180" r="150"/>
-            <ellipse cx="180" cy="180" rx="150" ry="55"/>
-            <ellipse cx="180" cy="180" rx="150" ry="105"/>
-            <ellipse cx="180" cy="180" rx="55" ry="150"/>
-            <ellipse cx="180" cy="180" rx="105" ry="150"/>
-            <line x1="30" y1="180" x2="330" y2="180"/>
-            <line x1="180" y1="30" x2="180" y2="330"/>
-          </g>
-          <!-- trajectoire -->
-          <path class="fig-accent route" d="M236 262C270 200 220 130 152 88" stroke-width="1.8" stroke-dasharray="5 6"/>
-          <!-- nœuds -->
-          <g class="fig-accent">
-            <circle cx="236" cy="262" r="5" fill="currentColor" stroke="none"/>
-            <circle cx="236" cy="262" r="13"/>
-            <circle cx="152" cy="88" r="5" fill="currentColor" stroke="none"/>
-            <circle cx="152" cy="88" r="13"/>
-          </g>
-          <text x="256" y="266" class="fig-label">Yaoundé</text>
-          <text x="86" y="84" class="fig-label">Toulouse</text>
-        </svg>
+          <div class="showcase-media" data-media>
+            <img data-src="/media/banniere_lla_detector.svg" alt="" class="size-full object-contain" decoding="async">
+            <img data-src="/media/demo_lla_detector.webp" alt="Démonstration de LLA Detector sur un frottis sanguin" width="720" height="484" class="absolute inset-0 size-full object-cover" decoding="async" data-i18n-attr="alt:p3.alt">
+          </div>
+          <div class="showcase-media" data-media>
+            <img data-src="/media/banniere_recherche_visuelle.svg" alt="" class="size-full object-contain" decoding="async">
+            <img data-src="/media/demo_recherche_visuelle.webp" alt="Démonstration du moteur de recherche visuelle de vêtements" width="600" height="382" class="absolute inset-0 size-full object-cover" decoding="async" data-i18n-attr="alt:p4.alt">
+          </div>
+          <div class="showcase-media" data-media>
+            <img data-src="/media/banniere_solar_system_ar.svg" alt="Solar System AR : explorer les planètes en 3D et tester ses connaissances" class="size-full object-contain" decoding="async" data-i18n-attr="alt:p5.alt">
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ COMPETENCES ============ -->
-  <section class="skills" id="competences">
-    <div class="section-head">
-      <h2 data-i18n="skills.title">Compétences</h2>
-      <p data-i18n="skills.subtitle">Regroupées par famille d'ingénierie.</p>
-    </div>
+  <p class="mt-8 px-6 text-center">
+    <a class="link-arrow text-muted hover:text-ink" href="https://github.com/cskef?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.all">Tous mes dépôts GitHub</span> <span aria-hidden="true">↗</span></a>
+  </p>
 
-    <div class="skills-grid">
-      <div class="skill-group">
-        <h3 data-i18n="skills.group1">Programmation</h3>
-        <ul>
-          <li data-i18n="skills.group1.item1">Python - scikit-learn, NumPy, Pandas, Matplotlib</li>
-          <li data-i18n="skills.group1.item2">Java (POO)</li>
-          <li data-i18n="skills.group1.item3">JavaScript</li>
-        </ul>
+  <!-- ============ TERRAIN DE JEU ============ -->
+  <section class="shell pt-20 lg:pt-28" aria-labelledby="play-title">
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow"><span data-i18n="play.eyebrow">Interlude</span></p>
+          <h2 id="play-title" class="mt-3 font-display text-4xl lg:text-5xl" data-i18n="play.title">Jouez avec Frankeye</h2>
+          <p class="mt-3 max-w-[56ch] text-muted" data-i18n="play.hint">Attrapez-le, lancez-le contre les bords, cliquez pour le faire sursauter.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-sm">
+          <span class="rounded-full bg-sun-soft px-4 py-2 tabular-nums" aria-live="polite"><span data-play-count>0</span> <span data-i18n="play.count">réaction(s)</span></span>
+          <button type="button" class="rounded-full bg-ink px-4 py-2 font-medium text-page transition-colors hover:bg-sun hover:text-on-sun disabled:opacity-40" data-play-add data-i18n="play.add">Ajouter un Frankeye</button>
+          <button type="button" class="rounded-full border border-ink/15 px-4 py-2 font-medium transition-colors hover:border-ink" data-play-reset data-i18n="play.reset">Réinitialiser</button>
+        </div>
       </div>
-      <div class="skill-group">
-        <h3 data-i18n="skills.group2">Mathématiques &amp; IA</h3>
-        <ul>
-          <li data-i18n="skills.group2.item1">Analyse numérique, probabilités &amp; statistique</li>
-          <li data-i18n="skills.group2.item2">Optimisation, théorie des graphes</li>
-          <li data-i18n="skills.group2.item3">Deep Learning, agents intelligents</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3 data-i18n="skills.group3">Données</h3>
-        <ul>
-          <li data-i18n="skills.group3.item1">Modélisation prédictive &amp; régression</li>
-          <li data-i18n="skills.group3.item2">Power BI, Seaborn</li>
-          <li data-i18n="skills.group3.item3">OCR, vision par ordinateur</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3 data-i18n="skills.group4">Outils &amp; environnement</h3>
-        <ul>
-          <li data-i18n="skills.group4.item1">Git, Jupyter, Google Colab, VS Code</li>
-          <li data-i18n="skills.group4.item2">LaTeX</li>
-          <li data-i18n="skills.group4.item3">Figma, Photoshop, Illustrator</li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="github-panel">
-      <div class="github-panel-head">
-        <h3 data-i18n="github.title">Activité GitHub</h3>
-        <a href="https://github.com/cskef" target="_blank" rel="noopener noreferrer" data-magnetic>@cskef ↗</a>
+      <div class="playground relative mt-8 h-[280px] overflow-hidden rounded-[2rem] border border-rim sm:h-[320px] lg:h-[340px] lg:short:h-[300px]" data-playground></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPÉTENCES ============ -->
+  <section id="competences" class="shell pt-24 lg:pt-32">
+    <p class="eyebrow"><span data-i18n="nav.skills">Compétences</span></p>
+    <h2 class="mt-3 font-display text-4xl lg:text-5xl" data-i18n="skills.heading">Outils et qualités</h2>
+
+    <div class="mt-10 space-y-5 overflow-hidden rounded-[2rem] bg-panel py-10 lg:space-y-7 lg:py-14">
+      <div class="marquee overflow-hidden" style="--speed:48s">
+        <div class="marquee-track flex w-max">
+          <ul class="flex shrink-0 items-center font-display text-3xl sm:text-4xl lg:text-5xl" data-marquee>
+            <li class="px-5 lg:px-8">Python</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">PyTorch</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">TypeScript</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">JavaScript</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">Java</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">C#</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">scikit-learn</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">Flask</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">FastAPI</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">Unity</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">Git</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+            <li class="px-5 lg:px-8">Figma</li><li class="text-[0.35em] text-sun-deep" aria-hidden="true">●</li>
+          </ul>
+        </div>
       </div>
-      <div id="github-stats" class="github-stats">
-        <div class="gh-stat"><span class="gh-value" id="gh-repos">—</span><span class="gh-label" data-i18n="github.repos">dépôts publics</span></div>
-        <div class="gh-stat"><span class="gh-value" id="gh-stars">—</span><span class="gh-label" data-i18n="github.stars">étoiles cumulées</span></div>
-        <div class="gh-stat"><span class="gh-value" id="gh-lang">—</span><span class="gh-label" data-i18n="github.lang">langage principal</span></div>
+
+      <div class="marquee overflow-hidden" style="--speed:38s">
+        <div class="marquee-track flex w-max">
+          <ul class="flex shrink-0 items-center text-lg text-muted lg:text-2xl" data-marquee>
+            <li class="px-4 lg:px-7" data-i18n="skills.s1">Écoute</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-4 lg:px-7" data-i18n="skills.s2">Deep learning</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-4 lg:px-7" data-i18n="skills.s3">Empathie</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-4 lg:px-7" data-i18n="skills.s4">Vision par ordinateur</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-4 lg:px-7" data-i18n="skills.s5">Travail en équipe</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-4 lg:px-7" data-i18n="skills.s6">Optimisation</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-4 lg:px-7" data-i18n="skills.s7">Curiosité</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-4 lg:px-7" data-i18n="skills.s8">Théorie des graphes</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-4 lg:px-7" data-i18n="skills.s9">Rigueur</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-4 lg:px-7" data-i18n="skills.s10">Probabilités &amp; statistiques</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-4 lg:px-7" data-i18n="skills.s11">Conception centrée utilisateur</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+            <li class="px-5 lg:px-8">LaTeX</li><li class="text-sun-deep" aria-hidden="true">✦</li><li class="px-5 lg:px-8">Power BI</li><li class="text-sun-deep" aria-hidden="true">✦</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section class="contact" id="contact">
-    <h2 data-i18n="contact.title">Vous pouvez me contacter.</h2>
-    <button class="email-copy" id="email-copy" data-magnetic>
-      frank.kenne@etu.inp-n7.fr
-      <span class="copy-hint" data-i18n="contact.copy">Copier</span>
-    </button>
-
-    <div class="contact-links">
-      <a href="https://www.linkedin.com/in/keyanyem" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Ouvrir">LinkedIn ↗</a>
-      <a href="https://github.com/cskef" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Ouvrir">GitHub ↗</a>
-      <a href="assets/CV_fr_Frank_KEYANYEM.pdf" download data-magnetic data-cursor="PDF" data-i18n="contact.cv">CV (PDF) ↓</a>
-    </div>
-
-    <!-- Signal / ping -->
-    <div class="contact-figure" aria-hidden="true">
-      <svg viewBox="0 0 360 360" fill="none" stroke="currentColor" stroke-width="1">
-        <circle cx="180" cy="180" r="60" stroke-opacity=".8"/>
-        <circle cx="180" cy="180" r="105" stroke-opacity=".55"/>
-        <circle cx="180" cy="180" r="150" stroke-opacity=".35"/>
-        <circle class="fig-accent ping" cx="180" cy="180" r="60" stroke-width="1.5"/>
-        <g fill="currentColor" stroke="none">
-          <circle cx="285" cy="128" r="4"/><circle cx="92" cy="240" r="4"/><circle cx="240" cy="300" r="3"/>
-        </g>
-        <circle class="fig-accent" cx="180" cy="180" r="7" fill="currentColor" stroke="none"/>
-      </svg>
+  <section id="contact" class="shell pt-24 lg:pt-32">
+    <div class="panel grid items-center gap-12 px-6 py-14 sm:px-10 lg:grid-cols-[1fr_auto] lg:px-14 lg:py-20">
+      <div>
+        <p class="eyebrow"><span data-i18n="nav.contact">Contact</span></p>
+        <h2 class="reveal mt-3 font-display text-[clamp(2.3rem,5vw,4rem)] leading-[1.04]" data-i18n="contact.title">Vous pouvez me contacter.</h2>
+        <button type="button" id="email-copy" class="reveal mt-8 inline-flex max-w-full flex-wrap items-center gap-4 border-b border-ink/20 pb-3 text-left font-display text-[clamp(1.35rem,3vw,2.1rem)] break-all transition-colors hover:border-sun-deep">
+          kefra.ck@gmail.com
+          <span class="rounded-full bg-sun px-3 py-1 font-sans text-sm font-medium text-on-sun" data-copy-hint data-i18n="contact.copy">Copier</span>
+        </button>
+        <ul class="reveal mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
+          <li><a class="link-arrow" href="https://www.linkedin.com/in/keyanyem" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a class="link-arrow" href="https://github.com/cskef" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a class="link-arrow" href="/assets/CV_fr_Frank_KEYANYEM.pdf" download><span data-i18n="contact.cv">CV (PDF)</span> <span aria-hidden="true">↓</span></a></li>
+        </ul>
+      </div>
+      <div class="hidden justify-self-center lg:block [&_.mascot]:[--mascot-size:180px]" data-mascot="contact"></div>
     </div>
   </section>
-
 </main>
 
-<footer class="site-footer">
-  <span data-i18n="footer.name">Frank KEYANYEM - Toulouse</span>
-  <span>2026</span>
+<footer class="shell flex flex-col justify-between gap-3 pb-28 pt-10 text-sm text-muted sm:flex-row sm:items-center md:pb-10">
+  <span>© 2026 Frank KEYANYEM · Toulouse</span>
+  <a href="#top" class="link-arrow w-fit hover:text-ink"><span data-i18n="footer.top">Retour en haut</span> <span aria-hidden="true">↑</span></a>
 </footer>
 
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script defer src="js/i18n.js"></script>
-<script defer src="js/theme.js"></script>
-<script defer src="js/field.js"></script>
-<script defer src="js/main.js"></script>
 </body>
 </html>

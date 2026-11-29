@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/* Le mode sombre suit l'attribut data-theme posé sur <html> (voir index.html et theme.ts) */
+/* Vitrine épinglée seulement si l'écran est assez large ET assez haut ; sinon, défilement normal */
+@custom-variant pin (@media (min-width: 64rem) and (min-height: 34rem));
+/* Écrans de portable peu hauts : on resserre la vitrine pour que tout tienne */
+@custom-variant short (@media (max-height: 46rem));
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-xs: 30rem;
+}
+
+/* Les couleurs sont des variables : un seul jeu de classes Tailwind sert aux deux thèmes */
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rim: var(--rim);
+  --color-sun: var(--sun);
+  --color-sun-deep: var(--sun-deep);
+  --color-sun-soft: var(--sun-soft);
+  --color-on-sun: var(--on-sun);
+}
+
+:root {
+  /* Blanc cassé, gris chauds, un seul jaune safran utilisé avec parcimonie */
+  --page: #fafaf8;
+  --panel: #f0efeb;
+  --raised: #ffffff;
+  --ink: #161615;
+  --muted: #5f5e58;
+  --rim: #e2e0da;
+  --sun: #f4c430;
+  --sun-deep: #c99a06;
+  --sun-soft: #fbf0cc;
+  --on-sun: #161615;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --page: #111110;
+  --panel: #1a1a18;
+  --raised: #222220;
+  --ink: #f1f0ec;
+  --muted: #a5a49d;
+  --rim: #32312d;
+  --sun: #f4c430;
+  --sun-deep: #f4c430;
+  --sun-soft: #2b2513;
+  --on-sun: #161615;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  ::selection {
+    background: var(--sun);
+    color: var(--on-sun);
+  }
+  :focus-visible {
+    outline: 2px solid var(--sun-deep);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Grand panneau gris arrondi, comme sur la maquette */
+  .panel {
+    @apply bg-panel rounded-[2rem] lg:rounded-[2.75rem];
+  }
+
+  /* Conteneur commun : même largeur et mêmes marges pour toutes les sections */
+  .shell {
+    @apply mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Cadre d'image sobre : fin liseré + ombre douce */
+  .frame {
+    @apply border border-rim bg-raised;
+    box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.35);
+  }
+
+  /* Sur-titre numéroté des sections */
+  .eyebrow {
+    @apply flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em] text-muted;
+  }
+  
+  .nav-link {
+    @apply relative py-1 text-[15px] transition-colors hover:text-ink;
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute left-1/2 -bottom-1 h-[3px] w-0 -translate-x-1/2 rounded-full bg-sun transition-all duration-300;
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current="true"]::after {
+    @apply w-7;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-baseline gap-1 border-b border-current/30 pb-0.5 transition-colors hover:border-sun-deep;
+  }
+}
+
+/* ---------- vitrine défilante (parcours, projets) ---------- */
+.showcase-item {
+  @apply text-left font-display tracking-[0.01em] text-muted/60 transition-colors duration-300 hover:text-ink;
+}
+.showcase-item[aria-current="true"] {
+  @apply text-ink;
+}
+.showcase-media {
+  @apply absolute inset-0 opacity-0 transition-opacity duration-500;
+}
+.showcase-media.is-active {
+  @apply opacity-100;
+}
+.rail-thumb {
+  height: calc(100% / var(--n));
+  transform: translateY(calc(var(--p, 0) * (var(--n) - 1) * 100%));
+}
+@media (min-width: 64rem) and (min-height: 34rem) {
+  .showcase {
+    height: calc(100svh + (var(--n) - 1) * 70svh);
+  }
+}
+
+/* ---------- compétences : défilement infini de droite à gauche ---------- */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  animation: marquee var(--speed, 40s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- apparition au défilement ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- terrain de jeu ---------- */
+.playground {
+  background-color: var(--panel);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 14%, transparent) 1.1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+.body {
+  touch-action: none;
+  cursor: grab;
+}
+.body.is-dragging {
+  cursor: grabbing;
+}
+
+/* ---------- mascotte (styles de oeil.js) ---------- */
+.mascot {
+  --mascot: #1c1c1c;
+  width: var(--mascot-size, 220px);
+  aspect-ratio: 210 / 224;
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+.mascot[role="button"] {
+  cursor: pointer;
+}
+.mascot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.m-float {
+  animation: m-float 3.4s ease-in-out infinite;
+}
+.m-float,
+.m-squish {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.is-pop .m-squish {
+  animation: m-squish 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes m-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes m-squish {
+  30% {
+    transform: scale(1.08, 0.9);
+  }
+  60% {
+    transform: scale(0.96, 1.05);
+  }
+}
+.m-shadow {
+  fill: #000;
+  opacity: 0.16;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-shadow 3.4s ease-in-out infinite;
+}
+@keyframes m-shadow {
+  50% {
+    transform: scaleX(0.86);
+    opacity: 0.1;
+  }
+}
+.m-globe,
+.m-lid {
+  fill: var(--mascot);
+}
+.m-white {
+  fill: #fff;
+}
+.m-p {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.is-dilate .m-p {
+  transform: scale(1.28);
+}
+.is-pop .m-p {
+  animation: m-pulse 0.7s ease-out;
+}
+@keyframes m-pulse {
+  0% {
+    transform: scale(1.5);
+  }
+  40% {
+    transform: scale(0.7);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.m-lid {
+  transform-box: view-box;
+  transform: scaleY(0);
+  transition: transform 0.08s ease-in;
+}
+.m-lid-t {
+  transform-origin: 105px 2px;
+}
+.m-lid-b {
+  transform-origin: 105px 208px;
+}
+.is-blink .m-lid,
+.is-sleep .m-lid {
+  transform: scaleY(1);
+}
+.is-sleep .m-lid {
+  transition: transform 0.9s ease-in-out;
+}
+.m-lash {
+  fill: none;
+  stroke: #8c8c8c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.is-blink .m-lash,
+.is-sleep .m-lash {
+  opacity: 1;
+  transition-delay: 0.06s;
+}
+.m-zzz {
+  fill: currentColor;
+  font: 700 24px system-ui, sans-serif;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.is-sleep .m-zzz {
+  opacity: 0.7;
+  animation: m-zzz 2.4s ease-in-out infinite;
+}
+@keyframes m-zzz {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- changement de thème : révélation circulaire depuis le bouton ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0px));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  /* Le bandeau de compétences ne défile plus : il passe à la ligne */
+  .marquee {
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .marquee-track [aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Mots-clés du titre : italique fin, souligné d'un trait jaune discret */
+.hl {
+  font-style: italic;
+  background: linear-gradient(transparent 80%, var(--sun) 80%, var(--sun) 90%, transparent 90%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.04em;
+}
+
+/* Détails empilés dans la même cellule : la hauteur ne varie pas d'un élément à l'autre */
+.detail-stack {
+  display: grid;
+}
+.detail-stack > [data-detail] {
+  grid-area: 1 / 1;
+  transition: opacity 0.35s ease;
+}
+.detail-stack > [data-detail][aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+}

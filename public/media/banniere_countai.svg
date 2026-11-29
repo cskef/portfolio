@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#0d0b1f"/><stop offset="1" stop-color="#1c1340"/></linearGradient>
+ <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+  <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.05"/></pattern>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<rect width="1280" height="640" fill="url(#dots)"/>
+
+<rect x="650" y="150" width="560" height="360" rx="18" fill="#171a3a" stroke="#ffffff" stroke-opacity="0.12"/>
+<clipPath id="pc"><rect x="650" y="150" width="560" height="360" rx="18"/></clipPath>
+<g clip-path="url(#pc)">
+<rect x="650" y="390" width="560" height="120" fill="#222650"/>
+<circle cx="700" cy="300.4" r="12.0" fill="#4a4f8f"/><path d="M679.2,350 q0,-38 20.8,-40 q20.8,2 20.8,40 z" fill="#4a4f8f"/>
+<circle cx="785" cy="290.4" r="12.0" fill="#4a4f8f"/><path d="M764.2,340 q0,-38 20.8,-40 q20.8,2 20.8,40 z" fill="#4a4f8f"/>
+<circle cx="875" cy="305.4" r="12.0" fill="#4a4f8f"/><path d="M854.2,355 q0,-38 20.8,-40 q20.8,2 20.8,40 z" fill="#4a4f8f"/>
+<circle cx="965" cy="292.4" r="12.0" fill="#4a4f8f"/><path d="M944.2,342 q0,-38 20.8,-40 q20.8,2 20.8,40 z" fill="#4a4f8f"/>
+<circle cx="1055" cy="302.4" r="12.0" fill="#4a4f8f"/><path d="M1034.2,352 q0,-38 20.8,-40 q20.8,2 20.8,40 z" fill="#4a4f8f"/>
+<circle cx="1145" cy="295.4" r="12.0" fill="#4a4f8f"/><path d="M1124.2,345 q0,-38 20.8,-40 q20.8,2 20.8,40 z" fill="#4a4f8f"/>
+<circle cx="740" cy="392.5" r="18.75" fill="#6a70b8"/><path d="M707.5,470 q0,-38 32.5,-40 q32.5,2 32.5,40 z" fill="#6a70b8"/>
+<circle cx="860" cy="399.4" r="19.5" fill="#6a70b8"/><path d="M826.2,480 q0,-38 33.800000000000004,-40 q33.800000000000004,2 33.800000000000004,40 z" fill="#6a70b8"/>
+<circle cx="990" cy="394.5" r="18.75" fill="#6a70b8"/><path d="M957.5,472 q0,-38 32.5,-40 q32.5,2 32.5,40 z" fill="#6a70b8"/>
+<circle cx="1110" cy="401.4" r="19.5" fill="#6a70b8"/><path d="M1076.2,482 q0,-38 33.800000000000004,-40 q33.800000000000004,2 33.800000000000004,40 z" fill="#6a70b8"/>
+</g>
+<rect x="676" y="284" width="48" height="66" rx="3" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+<rect x="676" y="267" width="66" height="17" fill="#a78bfa"/>
+<text x="680" y="280" font-family="Inter" font-weight="600" font-size="10" fill="#0d0b1f">person 0.91</text>
+<rect x="761" y="274" width="48" height="66" rx="3" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+<rect x="761" y="257" width="66" height="17" fill="#a78bfa"/>
+<text x="765" y="270" font-family="Inter" font-weight="600" font-size="10" fill="#0d0b1f">person 0.88</text>
+<rect x="851" y="289" width="48" height="66" rx="3" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+<rect x="851" y="272" width="66" height="17" fill="#a78bfa"/>
+<text x="855" y="285" font-family="Inter" font-weight="600" font-size="10" fill="#0d0b1f">person 0.86</text>
+<rect x="941" y="276" width="48" height="66" rx="3" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+<rect x="941" y="259" width="66" height="17" fill="#a78bfa"/>
+<text x="945" y="272" font-family="Inter" font-weight="600" font-size="10" fill="#0d0b1f">person 0.93</text>
+<rect x="1031" y="286" width="48" height="66" rx="3" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+<rect x="1031" y="269" width="66" height="17" fill="#a78bfa"/>
+<text x="1035" y="282" font-family="Inter" font-weight="600" font-size="10" fill="#0d0b1f">person 0.84</text>
+<rect x="1121" y="279" width="48" height="66" rx="3" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+<rect x="1121" y="262" width="66" height="17" fill="#a78bfa"/>
+<text x="1125" y="275" font-family="Inter" font-weight="600" font-size="10" fill="#0d0b1f">person 0.89</text>
+<rect x="702" y="368" width="75" height="102" rx="3" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
+<rect x="702" y="350" width="86" height="17" fill="#22d3ee"/>
+<text x="706" y="364" font-family="Inter" font-weight="600" font-size="12" fill="#0d0b1f">person 0.97</text>
+<rect x="821" y="373" width="78" height="107" rx="3" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
+<rect x="821" y="356" width="86" height="17" fill="#22d3ee"/>
+<text x="825" y="369" font-family="Inter" font-weight="600" font-size="12" fill="#0d0b1f">person 0.95</text>
+<rect x="952" y="370" width="75" height="102" rx="3" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
+<rect x="952" y="352" width="86" height="17" fill="#22d3ee"/>
+<text x="956" y="366" font-family="Inter" font-weight="600" font-size="12" fill="#0d0b1f">person 0.96</text>
+<rect x="1071" y="375" width="78" height="107" rx="3" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
+<rect x="1071" y="358" width="86" height="17" fill="#22d3ee"/>
+<text x="1075" y="371" font-family="Inter" font-weight="600" font-size="12" fill="#0d0b1f">person 0.94</text>
+<rect x="1010" y="530" width="200" height="74" rx="16" fill="#22d3ee"/>
+<text x="1040" y="582" font-family="Inter Display, Inter" font-weight="800" font-size="44" fill="#0d0b1f">10</text>
+<text x="1098" y="564" font-family="Inter" font-weight="600" font-size="15" fill="#0d0b1f">personnes</text>
+<text x="1098" y="584" font-family="Inter" font-size="13" fill="#0d0b1f" fill-opacity="0.75">détectées</text>
+<g transform="translate(672,540)"><rect x="0" y="16" width="30" height="24" rx="5" fill="none" stroke="#a78bfa" stroke-width="2.4"/>
+<path d="M6,16 v-6 a9,9 0 0 1 18,0 v6" fill="none" stroke="#a78bfa" stroke-width="2.4"/></g>
+<text x="716" y="573" font-family="Inter" font-size="16" fill="#c7cbf0">100 % local, rien n'est envoyé</text>
+<text x="80" y="150" font-family="Inter" font-weight="600" font-size="18" fill="#22d3ee" letter-spacing="3">ANALYSE DE FOULE PAR IA</text>
+<text x="76" y="249" font-family="Inter Display, Inter" font-weight="800" font-size="104" fill="#ffffff">CountAI</text>
+<text x="80" y="304" font-family="Inter" font-size="27" fill="#c7cbf0">Compter les personnes sur une photo,</text>
+<text x="80" y="341" font-family="Inter" font-size="27" fill="#c7cbf0">en un clic et sans cloud</text>
+<rect x="80" y="400" width="127" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18"/>
+<text x="144" y="425" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#e4e6fb">YOLOv8 Nano</text>
+<rect x="219.4" y="400" width="71" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18"/>
+<text x="255" y="425" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#e4e6fb">Flask</text>
+<rect x="302.4" y="400" width="165" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18"/>
+<text x="385" y="425" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#e4e6fb">Caméra &amp; import</text>
+<rect x="479.4" y="400" width="109" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18"/>
+<text x="534" y="425" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#e4e6fb">IA locale</text>
+<text x="80" y="580" font-family="Inter" font-size="15" fill="#7c84bf">Python · Ultralytics · HTML / CSS / JS</text>
+</svg>
